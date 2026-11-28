@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Судоку — Антон дурак</title>
+</head>
+<body>
+    <header>
+        <a href="index.html" aria-label="На главную">
+            <img src="logo.svg" alt="">
+        </a>
+    </header>
+    <div class="ticker">
+        <div class="ticker__track" id="tickerTrack">
+            <span>А АРСЕНИЙ — КОЗЕЛ</span>
+            <span>🩵</span>
+            <span>А АРСЕНИЙ — КОЗЕЛ</span>
+            <span>💚</span>
+        </div>
+    </div>
+    <main aria-label="Судоку">
+        <div class="block-1 sudoku-list"></div>
+        <noscript>Включи JavaScript, чтобы сыграть в судоку.</noscript>
+    </main>
+
+    <template id="sudoku-card">
+        <section class="sudoku-card">
+            <div class="sudoku-heading">
+                <h2></h2>
+                <span class="sudoku-stars" role="img"></span>
+            </div>
+            <div class="sudoku-meta">
+                <p>Рекорд: <span class="sudoku-record">пока нет</span></p>
+                <p class="sudoku-timer" role="timer" aria-label="Время решения">00:00</p>
+            </div>
+            <div class="sudoku-board">
+                <div class="sudoku-grid" role="group" aria-label="Игровое поле" inert></div>
+                <div class="sudoku-cover sudoku-start-cover">
+                    <button class="action-button sudoku-start" type="button">Начать</button>
+                </div>
+                <div class="sudoku-cover sudoku-solved-cover" hidden>
+                    <p class="sudoku-solved-label">Решено!</p>
+                </div>
+            </div>
+            <fieldset class="sudoku-keypad" aria-label="Клавиатура судоку" disabled hidden>
+                <button type="button" data-digit="1">1</button>
+                <button type="button" data-digit="2">2</button>
+                <button type="button" data-digit="3">3</button>
+                <button type="button" data-digit="4">4</button>
+                <button type="button" data-digit="5">5</button>
+                <button type="button" data-digit="6">6</button>
+                <button type="button" data-digit="7">7</button>
+                <button type="button" data-digit="8">8</button>
+                <button type="button" data-digit="9">9</button>
+                <button type="button" data-digit="" aria-label="Стереть цифру">⌫</button>
+            </fieldset>
+            <p class="sudoku-error" role="status"></p>
+            <div class="sudoku-controls" hidden>
+                <button class="action-button sudoku-undo" type="button" aria-label="Отменить последнее действие" title="Отменить последнее действие" disabled></button>
+                <p class="sudoku-record-notice" role="status"></p>
+                <button class="action-button sudoku-restart" type="button">Начать сначала</button>
+            </div>
+        </section>
+    </template>
+
+    <dialog class="sudoku-result-dialog" aria-labelledby="sudoku-result-message">
+        <h2 id="sudoku-result-message" tabindex="-1" autofocus></h2>
+        <form method="dialog">
+            <button class="action-button" type="submit">Ура!</button>
+        </form>
+    </dialog>
+
+    <script src="script.js"></script>
+    <script type="module" src="sudoku.js"></script>
+</body>
+</html>

@@ -151,7 +151,11 @@ p {
     display: flex;
     flex-direction: column;
     gap: 32px;
-    margin-top: 60px;
+    margin-top: var(--promo-spacing, 60px);
+}
+
+.home-intro {
+    --promo-spacing: 32px;
 }
 main {
     max-width: 620px;
@@ -628,6 +632,10 @@ main {
     object-fit: cover;
 }
 
+.images-full-width {
+    grid-column: 1 / -1;
+}
+
 .text-container-img h2 {
     text-align: center;
     margin-bottom: 24px;
@@ -648,6 +656,11 @@ main {
     }
 }
 
+
+.promo-list {
+    display: grid;
+    gap: var(--promo-spacing);
+}
 
 .promo {
     display: flex;
@@ -679,6 +692,29 @@ main {
     padding: 10px 24px;
 }
 
+.promo--outline {
+    background: transparent;
+    border: 1px solid var(--main);
+}
+
+.promo--outline .promo-title {
+    color: var(--main);
+}
+
+.promo--outline .promo-button {
+    background: transparent;
+    border: 1px solid var(--main);
+}
+
+.promo-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.promo:not(.promo--outline) .promo-button:focus-visible {
+    outline-color: var(--color-white);
+}
+
 @media (max-width: 620px) {
     .promo {
         flex-wrap: wrap;
@@ -686,4 +722,257 @@ main {
     .promo-button {
         width: 100%;
     }
+}
+
+.sudoku-list {
+    margin-bottom: 60px;
+}
+
+.sudoku-card {
+    box-sizing: border-box;
+    padding: clamp(12px, 4vw, 24px);
+    border: 1px solid var(--main);
+    border-radius: 18px;
+}
+
+.sudoku-heading,
+.sudoku-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.sudoku-stars {
+    color: var(--main);
+    font-size: 23px;
+    line-height: 1;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.sudoku-meta {
+    margin-top: 8px;
+    margin-bottom: 14px;
+}
+
+.sudoku-timer {
+    font-variant-numeric: tabular-nums;
+}
+
+.sudoku-board {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--main);
+    border-radius: 8px;
+}
+
+.sudoku-grid {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: repeat(9, minmax(0, 1fr));
+    aspect-ratio: 1;
+}
+
+.sudoku-grid[inert] {
+    filter: blur(5px);
+    user-select: none;
+    pointer-events: none;
+}
+
+.sudoku-cell {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-right: 1px solid var(--main);
+    border-bottom: 1px solid var(--main);
+    border-radius: 0;
+    background: transparent;
+    color: #263c6d;
+    font: 400 clamp(16px, 4vw, 25px) var(--font-m);
+    text-align: center;
+}
+
+.sudoku-cell:nth-child(3n) {
+    border-right-width: 2px;
+}
+
+.sudoku-cell:nth-child(9n) {
+    border-right: 0;
+}
+
+.sudoku-cell:nth-child(n+19):nth-child(-n+27),
+.sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+    border-bottom-width: 2px;
+}
+
+.sudoku-cell:nth-child(n+73) {
+    border-bottom: 0;
+}
+
+.sudoku-given {
+    background: #e3e8f5;
+    font-weight: 700;
+}
+
+.sudoku-selected,
+.sudoku-cell:focus-visible {
+    position: relative;
+    outline: 2px solid #263c6d;
+    outline-offset: -3px;
+    background: #fff;
+}
+
+.sudoku-cover {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(248, 243, 239, 0.44);
+}
+
+.sudoku-cover[hidden],
+.sudoku-controls[hidden] {
+    display: none;
+}
+
+.sudoku-start,
+.sudoku-start:focus,
+.sudoku-start:active {
+    background: var(--main);
+    color: var(--color-white);
+}
+
+.sudoku-start,
+.sudoku-solved-label {
+    padding: 16px 40px;
+    font-size: var(--font-l-size);
+    line-height: var(--font-l-line-height);
+}
+
+.sudoku-solved-cover {
+    pointer-events: none;
+}
+
+.sudoku-solved-label {
+    border-radius: 18px;
+    background: #fff;
+    color: var(--main);
+}
+
+.sudoku-controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.sudoku-error:not(:empty) {
+    margin-top: 12px;
+    color: #b52828;
+}
+
+.sudoku-controls .action-button {
+    min-height: 38px;
+    padding: 6px 10px;
+    border: 1px solid var(--main);
+    border-radius: 10px;
+    background: transparent;
+    font-size: var(--font-xs-size);
+    line-height: var(--font-xs-line-height);
+}
+
+.sudoku-controls .sudoku-undo {
+    width: 38px;
+    padding: 0;
+}
+
+.sudoku-undo::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    -webkit-mask: url("arrow-u-up-left.svg") center / contain no-repeat;
+    mask: url("arrow-u-up-left.svg") center / contain no-repeat;
+}
+
+.sudoku-undo:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.sudoku-card button:focus-visible {
+    outline: 2px solid #263c6d;
+    outline-offset: 3px;
+}
+
+.sudoku-keypad {
+    display: none;
+    min-width: 0;
+    margin: 12px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+@media (pointer: coarse), (max-width: 620px) {
+    .sudoku-keypad:not([hidden]) {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+    }
+}
+
+.sudoku-keypad button {
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--main);
+    border-radius: 8px;
+    background: var(--color-white);
+    color: #263c6d;
+    font: 400 var(--font-m-size) var(--font-m);
+    cursor: pointer;
+}
+
+.sudoku-keypad button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.sudoku-keypad button:active:not(:disabled) {
+    background: #e3e8f5;
+}
+
+.sudoku-result-dialog {
+    box-sizing: border-box;
+    width: min(420px, calc(100% - 40px));
+    padding: 32px 24px;
+    border: 1px solid var(--main);
+    border-radius: 18px;
+    background: var(--color-white);
+    text-align: center;
+}
+
+.sudoku-result-dialog::backdrop {
+    background: rgba(38, 60, 109, 0.38);
+}
+
+.sudoku-result-dialog h2:focus {
+    outline: none;
+}
+
+.sudoku-result-dialog button {
+    margin-top: 20px;
+    border: 1px solid var(--main);
+}
+
+.sudoku-result-dialog button:focus-visible {
+    outline: 2px solid #263c6d;
+    outline-offset: 3px;
 }

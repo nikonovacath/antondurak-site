@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+    match /databases/{database}/documents {
+        function isSudokuPuzzle(puzzleId) {
+            return puzzleId in [
+                '123056789456789123789123456234567891567891234891234567345678912678912345912345678',
+                '534670012602195008198002560800060023400803001703020806960500284007419605340286079',
+                '030000740591000000000000059800200900700080302003509000000000000900760430675834090',
+                '041050809060809004002000300230008007080540060504003008400000002000081000007900000',
+                '004100000000009702007603080002000000800420306600500040720085000000900600400000000',
+                '400000300098060240000000019300200005010000700856000920021000000085600100600720000'
+            ];
+        }
+
+        function validSudokuTime() {
+            return request.auth != null
+                && request.resource.data.keys().hasOnly(['durationMs'])
+                && request.resource.data.durationMs is int
+                && request.resource.data.durationMs > 0;
+        }
+
+        match /sudokuRecords/{puzzleId} {
+            allow get: if isSudokuPuzzle(puzzleId);
+            allow create: if isSudokuPuzzle(puzzleId) && validSudokuTime();
+            allow update: if isSudokuPuzzle(puzzleId) && validSudokuTime()
+                && request.resource.data.durationMs < resource.data.durationMs;
+        }
+    }
+}
