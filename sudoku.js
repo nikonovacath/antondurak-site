@@ -37,7 +37,9 @@ const sudokuPuzzles = [
 const puzzleList = document.querySelector('.sudoku-list');
 const puzzleTemplate = document.querySelector('#sudoku-card');
 const resultDialog = document.querySelector('.sudoku-result-dialog');
-const resultMessage = resultDialog.querySelector('#sudoku-result-message');
+const resultLoader = resultDialog.querySelector('.sudoku-result-loader');
+const resultMessage = resultDialog.querySelector('.sudoku-result-text');
+const resultActions = resultDialog.querySelector('form');
 const resultButton = resultDialog.querySelector('button');
 const difficultyLabels = ['лёгкая', 'средняя', 'сложная'];
 const pendingResults = [];
@@ -45,8 +47,10 @@ let activeResult;
 
 function renderResult() {
     resultMessage.textContent = activeResult.message;
-    resultButton.disabled = activeResult.waiting;
-    resultButton.textContent = activeResult.waiting ? 'Подожди…' : activeResult.buttonLabel;
+    resultMessage.classList.toggle('sudoku-result-text--loading', activeResult.loading);
+    resultLoader.hidden = !activeResult.loading;
+    resultActions.hidden = activeResult.waiting;
+    resultButton.textContent = activeResult.buttonLabel;
 }
 
 function openNextResult() {
@@ -57,22 +61,30 @@ function openNextResult() {
 
 function showResult(restart) {
     const result = {
-        message: 'Решено! Проверяем рекорд…',
+        message: 'Проверяем рекорд…',
         buttonLabel: 'Закрыть',
+        loading: true,
         waiting: true,
         restart,
     };
     pendingResults.push(result);
     if (!activeResult) openNextResult();
 
+    const showSlowMessage = window.setTimeout(() => {
+        result.loading = false;
+        result.message = 'ебт, я че-то нахувертил, ща еще чуть-чуть';
+        if (activeResult === result) renderResult();
+    }, 2000);
+
     const unlock = window.setTimeout(() => {
         result.waiting = false;
-        result.message = 'Решено! Рекорд ещё проверяется…';
         if (activeResult === result) renderResult();
     }, 8000);
 
     return updatedMessage => {
+        window.clearTimeout(showSlowMessage);
         window.clearTimeout(unlock);
+        result.loading = false;
         result.waiting = false;
         result.message = updatedMessage;
         result.buttonLabel = 'Ура!';
@@ -265,7 +277,7 @@ function createSudokuCard(puzzle, number) {
                 : 'не рекорд, но тоже ниче, молодец';
         } catch {
             recordNotice.textContent = 'Рекорд не удалось проверить.';
-            message = 'Решено! Рекорд не удалось проверить.';
+            message = 'бля, короче, хуй пойми какой рекорд, я все сломал нахрен';
         }
         restart.disabled = false;
         updateResult(message);

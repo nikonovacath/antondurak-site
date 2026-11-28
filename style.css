@@ -967,6 +967,35 @@ main {
     outline: none;
 }
 
+.sudoku-result-loader:not([hidden]) {
+    display: block;
+    width: 32px;
+    height: 32px;
+    margin: 0 auto;
+    border: 3px solid #dce3f5;
+    border-top-color: var(--main);
+    border-radius: 50%;
+    animation: sudoku-result-spin 0.75s linear infinite;
+}
+
+.sudoku-result-text--loading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+@keyframes sudoku-result-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sudoku-result-loader:not([hidden]) {
+        animation: none;
+    }
+}
+
 .sudoku-result-dialog button {
     margin-top: 20px;
     border: 1px solid var(--main);
