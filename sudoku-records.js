@@ -36,6 +36,12 @@ async function authenticateGuest(auth, signIn) {
     await anonymousSignIn;
 }
 
+export async function prepareSudokuGuest() {
+    const firebase = await getFirebaseServices();
+    await authenticateGuest(firebase.auth, firebase.signIn);
+    return firebase;
+}
+
 function bestTime(value) {
     return Number.isSafeInteger(value) && value > 0 ? value : Infinity;
 }
@@ -48,8 +54,7 @@ export async function readSudokuRecord(puzzleId) {
 }
 
 export async function submitSudokuTime(puzzleId, durationMs) {
-    const { auth, signIn, database, firestore } = await getFirebaseServices();
-    await authenticateGuest(auth, signIn);
+    const { database, firestore } = await prepareSudokuGuest();
     const record = firestore.doc(database, 'sudokuRecords', puzzleId);
     return firestore.runTransaction(database, async transaction => {
         const snapshot = await transaction.get(record);

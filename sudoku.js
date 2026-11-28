@@ -1,4 +1,4 @@
-import { readSudokuRecord, submitSudokuTime } from './sudoku-records.js';
+import { prepareSudokuGuest, readSudokuRecord, submitSudokuTime } from './sudoku-records.js?v=05571c78';
 
 const testSudoku = {
     difficulty: 1,
@@ -49,8 +49,18 @@ function openNextResult() {
 }
 
 function showResult(message, restart) {
-    pendingResults.push({ message, restart });
+    const result = { message, restart };
+    pendingResults.push(result);
     if (!activeResult) openNextResult();
+
+    return updatedMessage => {
+        result.message = updatedMessage;
+        if (activeResult === result) {
+            resultMessage.textContent = updatedMessage;
+        } else if (!activeResult && document.activeElement === document.body) {
+            restart.focus({ preventScroll: true });
+        }
+    };
 }
 
 resultDialog.addEventListener('close', () => {
@@ -175,6 +185,11 @@ function createSudokuCard(puzzle, number) {
             cell.input.readOnly = false;
         }
         if (event.detail === 0) inputs[0].input.focus({ preventScroll: true });
+        if (!isTestPuzzle) {
+            prepareSudokuGuest().catch(() => {
+                // Retry sign-in when the player finishes.
+            });
+        }
     }
 
     function updateCell(cell, value, remember = true) {
@@ -210,6 +225,7 @@ function createSudokuCard(puzzle, number) {
         undo.disabled = true;
         restart.textContent = 'Играть ещё раз';
         restart.disabled = true;
+        const updateResult = showResult('Решено!', restart);
 
         let message;
         try {
@@ -225,7 +241,7 @@ function createSudokuCard(puzzle, number) {
             message = 'решено! молодец!';
         }
         restart.disabled = false;
-        showResult(message, restart);
+        updateResult(message);
     }
 
     keypad.addEventListener('click', event => {
