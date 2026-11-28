@@ -242,6 +242,16 @@ function createSudokuCard(puzzle, number) {
         move.cell.input.focus({ preventScroll: true });
     });
 
+    document.addEventListener('click', event => {
+        if (!selectedCell) return;
+
+        const target = event.target.closest?.('.sudoku-cell, .sudoku-keypad button, .sudoku-controls button');
+        if (target && card.contains(target)) return;
+
+        selectedCell.input.blur();
+        selectCell(null);
+    });
+
     for (const cell of inputs) {
         const { input, position } = cell;
         input.addEventListener('focus', () => {
