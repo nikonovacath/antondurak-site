@@ -1,4 +1,4 @@
-import { prepareSudokuGuest, readSudokuRecord, submitSudokuTime } from './sudoku-records.js?v=05571c78';
+import { prepareSudokuGuest, readSudokuRecord, submitSudokuTime } from './sudoku-records.js?v=35643d27';
 
 const testSudoku = {
     difficulty: 1,
@@ -38,30 +38,55 @@ const puzzleList = document.querySelector('.sudoku-list');
 const puzzleTemplate = document.querySelector('#sudoku-card');
 const resultDialog = document.querySelector('.sudoku-result-dialog');
 const resultMessage = resultDialog.querySelector('#sudoku-result-message');
+const resultButton = resultDialog.querySelector('button');
 const difficultyLabels = ['лёгкая', 'средняя', 'сложная'];
 const pendingResults = [];
 let activeResult;
 
+function renderResult() {
+    resultMessage.textContent = activeResult.message;
+    resultButton.disabled = activeResult.waiting;
+    resultButton.textContent = activeResult.waiting ? 'Подожди…' : activeResult.buttonLabel;
+}
+
 function openNextResult() {
     activeResult = pendingResults.shift();
-    resultMessage.textContent = activeResult.message;
+    renderResult();
     resultDialog.showModal();
 }
 
-function showResult(message, restart) {
-    const result = { message, restart };
+function showResult(restart) {
+    const result = {
+        message: 'Решено! Проверяем рекорд…',
+        buttonLabel: 'Закрыть',
+        waiting: true,
+        restart,
+    };
     pendingResults.push(result);
     if (!activeResult) openNextResult();
 
+    const unlock = window.setTimeout(() => {
+        result.waiting = false;
+        result.message = 'Решено! Рекорд ещё проверяется…';
+        if (activeResult === result) renderResult();
+    }, 8000);
+
     return updatedMessage => {
+        window.clearTimeout(unlock);
+        result.waiting = false;
         result.message = updatedMessage;
+        result.buttonLabel = 'Ура!';
         if (activeResult === result) {
-            resultMessage.textContent = updatedMessage;
+            renderResult();
         } else if (!activeResult && document.activeElement === document.body) {
             restart.focus({ preventScroll: true });
         }
     };
 }
+
+resultDialog.addEventListener('cancel', event => {
+    if (activeResult?.waiting) event.preventDefault();
+});
 
 resultDialog.addEventListener('close', () => {
     const { restart } = activeResult;
@@ -98,6 +123,7 @@ function createSudokuCard(puzzle, number) {
     const recordNotice = card.querySelector('.sudoku-record-notice');
     const isTestPuzzle = number === 0;
     let testBest = Infinity;
+    let knownBest = Infinity;
     let submittedResult = false;
     let startedAt = null;
     let timerInterval;
@@ -131,6 +157,7 @@ function createSudokuCard(puzzle, number) {
     grid.append(...cells);
 
     function showRecord(best) {
+        knownBest = best;
         record.textContent = Number.isFinite(best) ? formatSudokuTime(best) : 'пока нет';
     }
 
@@ -147,7 +174,7 @@ function createSudokuCard(puzzle, number) {
     }
 
     function submitTime(elapsed) {
-        if (!isTestPuzzle) return submitSudokuTime(puzzle.givens, elapsed);
+        if (!isTestPuzzle) return submitSudokuTime(puzzle.givens, elapsed, knownBest);
 
         const newRecord = elapsed < testBest;
         testBest = Math.min(testBest, elapsed);
@@ -225,7 +252,7 @@ function createSudokuCard(puzzle, number) {
         undo.disabled = true;
         restart.textContent = 'Играть ещё раз';
         restart.disabled = true;
-        const updateResult = showResult('Решено!', restart);
+        const updateResult = showResult(restart);
 
         let message;
         try {
@@ -238,7 +265,7 @@ function createSudokuCard(puzzle, number) {
                 : 'не рекорд, но тоже ниче, молодец';
         } catch {
             recordNotice.textContent = 'Рекорд не удалось проверить.';
-            message = 'решено! молодец!';
+            message = 'Решено! Рекорд не удалось проверить.';
         }
         restart.disabled = false;
         updateResult(message);

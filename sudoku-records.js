@@ -53,15 +53,26 @@ export async function readSudokuRecord(puzzleId) {
     return bestTime(snapshot.data()?.durationMs);
 }
 
-export async function submitSudokuTime(puzzleId, durationMs) {
-    const { database, firestore } = await prepareSudokuGuest();
+export async function submitSudokuTime(puzzleId, durationMs, knownBest) {
+    const { auth, signIn, database, firestore } = await getFirebaseServices();
     const record = firestore.doc(database, 'sudokuRecords', puzzleId);
-    return firestore.runTransaction(database, async transaction => {
-        const snapshot = await transaction.get(record);
-        const previous = bestTime(snapshot.data()?.durationMs);
-        if (durationMs >= previous) return { best: previous, newRecord: false };
+    const readBest = async () => bestTime((await firestore.getDoc(record)).data()?.durationMs);
 
-        transaction.set(record, { durationMs });
-        return { best: durationMs, newRecord: true };
-    });
+    if (durationMs >= knownBest) {
+        const current = await readBest();
+        if (durationMs >= current) return { best: current, newRecord: false };
+    }
+
+    await authenticateGuest(auth, signIn);
+    try {
+        // Firestore rules allow an update only if it improves the stored time.
+        await firestore.setDoc(record, { durationMs });
+    } catch (error) {
+        if (error.code !== 'permission-denied') throw error;
+
+        const current = await readBest();
+        if (durationMs < current) throw error;
+        return { best: current, newRecord: false };
+    }
+    return { best: durationMs, newRecord: true };
 }
