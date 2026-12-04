@@ -659,7 +659,7 @@ main {
 
 .promo-list {
     display: grid;
-    gap: var(--promo-spacing);
+    gap: 24px;
 }
 
 .promo {
@@ -713,6 +713,63 @@ main {
 
 .promo:not(.promo--outline) .promo-button:focus-visible {
     outline-color: var(--color-white);
+}
+
+.promo .promo-play {
+    flex: 0 0 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--main);
+    border-radius: 12px;
+    background: transparent;
+}
+
+.promo-play::before {
+    content: "";
+    margin-left: 2px;
+    border-block: 7px solid transparent;
+    border-left: 11px solid currentColor;
+}
+
+.promo-play:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.review-video {
+    max-width: calc(100% - 32px);
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid var(--main);
+    border-radius: 18px;
+    background: var(--color-white);
+}
+
+.review-video::backdrop {
+    background: rgba(25, 39, 68, 0.65);
+}
+
+.review-video form {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+}
+
+.review-video .action-button {
+    padding: 6px 12px;
+    border: 1px solid var(--main);
+}
+
+.review-video .action-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+}
+
+.review-video video {
+    display: block;
+    max-width: 100%;
+    max-height: 76dvh;
+    border-radius: 8px;
 }
 
 @media (max-width: 620px) {
@@ -894,11 +951,15 @@ main {
     padding: 0;
 }
 
-.sudoku-undo::before {
+.sudoku-undo::before,
+.sudoku-erase::before {
     content: "";
     width: 20px;
     height: 20px;
     background: currentColor;
+}
+
+.sudoku-undo::before {
     -webkit-mask: url("arrow-u-up-left.svg") center / contain no-repeat;
     mask: url("arrow-u-up-left.svg") center / contain no-repeat;
 }
@@ -938,6 +999,17 @@ main {
     color: #263c6d;
     font: 400 var(--font-m-size) var(--font-m);
     cursor: pointer;
+}
+
+.sudoku-erase {
+    display: grid;
+    place-items: center;
+}
+
+.sudoku-erase::before {
+    background: var(--blue);
+    -webkit-mask: url("backspace.svg") center / contain no-repeat;
+    mask: url("backspace.svg") center / contain no-repeat;
 }
 
 .sudoku-keypad button:disabled {
