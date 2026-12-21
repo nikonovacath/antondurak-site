@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>Кабанчик спасает Новый Год</title>
+  <link rel="icon" href="./assets/ui/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="./assets/ui/icon-180.png">
+  <link rel="manifest" href="./game.webmanifest">
+  <link rel="preload" as="image" href="./assets/boar.png">
+  <style>
+    #loading:not([hidden]) {
+      position: fixed; inset: 0; z-index: 999; display: grid; place-items: center;
+      background: #eff5f9; color: #171529; text-align: center;
+      font: min(6.3vw, 6.3vh, 38px)/1.3 'Press Start 2P', monospace;
+    }
+    #loading::before {
+      content: ''; position: absolute; width: min(3.4vw, 3.4vh, 18px); aspect-ratio: 1;
+      background: white; top: 24%; left: 76%;
+      box-shadow: -65vw 25vh white, 20vw -2vh white, -51vw 8vh #d6e3eb,
+        -62vw -25vh #d6e3eb, 10vw 72vh #d6e3eb, -6vw 56vh white, -72vw 47vh #d6e3eb;
+    }
+    #loading .splash { position: relative; }
+    #loading .splash::before {
+      content: ''; display: block; width: 5.8em; aspect-ratio: 27 / 21; margin: 0 auto 1.15em;
+      background: url('assets/boar.png') left bottom / 300% 400%; image-rendering: pixelated;
+    }
+    #loading .load-status { position: absolute; bottom: max(5%, env(safe-area-inset-bottom)); width: 9em; }
+    #loading small { display: block; font-size: max(10px, .39em); color: #564da8; }
+    #loading progress { display: block; width: 100%; height: 4px; margin-top: .5em; accent-color: #564da8; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-DPafqb-B.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B52lTz3j.css">
+</head>
+<body>
+  <div id="game">
+    <div id="loading" role="status">
+      <div class="splash">Кабанчик<br>спасает<br>Новый Год</div>
+      <div class="load-status">
+        <small>Загрузка…</small>
+        <progress aria-label="Загрузка игры"></progress>
+      </div>
+    </div>
+    <div id="labels"></div>
+    <div id="rinkCount" hidden role="status"><img src="./assets/ball-red.png" alt="Шарики"><span></span></div>
+    <div id="notices">
+      <div id="hint"></div>
+      <div id="tip"></div>
+      <div id="toast"></div>
+    </div>
+    <div id="slotMenu" hidden></div>
+    <div id="banner"></div>
+    <div id="hotbar" class="slots"></div>
+    <div id="dlg"><span id="txt"></span><span class="more"><span class="key">E</span><svg class="next-line" viewBox="0 0 24 24" aria-label="Дальше" fill="currentColor"><path d="M18 4h2v12H4v-2h14zM6 12h2v2H6zM8 10h2v2H8zM6 16h2v2H6zM8 18h2v2H8z"/></svg></span></div>
+
+    <div id="records" class="overlay" hidden>
+      <div class="panel" role="dialog" aria-label="Проигрыватель">
+        <div class="phead">Какую пластинку поставить?<button id="recordsClose" class="pclose" title="Закрыть (Esc)"><img src="./assets/ui/dialog-close.svg" alt="Закрыть"></button></div>
+        <div class="pbody" id="recordList"></div>
+      </div>
+    </div>
+
+    <div id="chest" class="overlay" hidden>
+      <div class="panel">
+        <div class="phead"><span id="chestTitle"></span><button id="chestClose" class="pclose" title="Закрыть (E)"><img src="./assets/ui/dialog-close.svg" width="24" height="24" alt=""></button></div>
+        <div class="pbody">
+          <div id="chestSlots" class="slots grid"></div>
+          <div class="plabel">Рюкзак кабана</div>
+          <div id="chestBag" class="slots grid"></div>
+          <div id="chestInfo" class="pinfo"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="note" class="overlay" hidden>
+      <div class="paper"><div id="noteText"></div><div class="noteclose">Закрыть<span class="key">E</span></div><div id="notePaw"></div></div>
+    </div>
+
+    <div id="lock" class="overlay" hidden>
+      <div class="panel" id="lockPanel">
+        <div class="phead"><span>Кодовый замок</span><button id="lockClose" class="pclose" title="Отойти (Esc)"><img src="./assets/ui/dialog-close.svg" width="24" height="24" alt=""></button></div>
+        <div class="pbody">
+          <div id="lockSlots" class="lockslots"></div>
+        </div>
+        <div class="pfoot"><button id="lockTry" class="pbtn">Открыть замок</button><div id="lockInfo" class="pinfo"></div></div>
+      </div>
+    </div>
+
+    <button id="infoBtn" class="corner" hidden title="Инфо" aria-label="Инфо"><span aria-hidden="true"></span></button>
+    <button id="soundBtn" class="corner" title="Выключить звук" aria-label="Выключить звук"></button>
+    <button id="menuBtn" class="corner" title="Меню" aria-label="Меню"></button>
+    <div id="menu" class="overlay" hidden>
+      <section class="panel" role="dialog" aria-modal="true" aria-label="Меню"></section>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <div id="devJump" hidden></div>
+    <a id="toEditor" href="./editor.html" hidden>✏️ Редактор</a>
+  </div>
+  <!-- управление для телефона (видно только на сенсорных экранах) -->
+  <div id="touchUI">
+    <div id="stick"></div>
+    <button id="btnJump" aria-label="Прыжок"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M4 20h16v2H4zM11 2h2v16h-2zM9 4h2v2H9zM7 6h2v2H7zM5 8h2v2H5zM13 4h2v2h-2zM15 6h2v2h-2zM17 8h2v2h-2z"/></svg></button>
+    <button id="btnAct" aria-label="Действие"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21 7h2v12h-2zM17 5h2v7h-2zM13 3h2v8h-2zM9 3h2v8H9zM5 5h2v10H5zM19 5h2v2h-2zM15 3h2v2h-2zM11 1h2v2h-2zM7 3h2v2H7zM3 11h2v2H3zM1 13h2v4H1zM3 17h2v2H3zM5 19h2v2H5zM7 21h12v2H7zM19 19h2v2h-2zM7 15h2v2H7z"/></svg></button>
+  </div>
+</body>
+</html>

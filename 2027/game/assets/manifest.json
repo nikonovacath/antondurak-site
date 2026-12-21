@@ -1,0 +1,616 @@
+{
+  "assets": [
+    {
+      "id": "boar",
+      "name": "Кабан",
+      "file": "boar.png",
+      "group": "Персонажи",
+      "frameWidth": 27,
+      "frameHeight": 21
+    },
+    {
+      "id": "boar-sleep",
+      "name": "Кабан спит",
+      "file": "boar-sleep.png",
+      "group": "Персонажи"
+    },
+    {
+      "id": "varan",
+      "name": "Алекс",
+      "file": "varan.png",
+      "group": "Персонажи",
+      "frameWidth": 34,
+      "frameHeight": 12
+    },
+    {
+      "id": "note",
+      "name": "Нота",
+      "file": "note.png",
+      "group": "Эффекты"
+    },
+    {
+      "id": "zed",
+      "name": "Буква z",
+      "file": "zed.png",
+      "group": "Эффекты"
+    },
+    {
+      "id": "burrow-bg",
+      "name": "Нора: стены и пол",
+      "file": "burrow-bg.png",
+      "group": "Комната"
+    },
+    {
+      "id": "shelf",
+      "name": "Полочка",
+      "file": "shelf.png",
+      "group": "Декор"
+    },
+    {
+      "id": "clock",
+      "name": "Часы",
+      "file": "clock.png",
+      "group": "Декор"
+    },
+    {
+      "id": "calendar",
+      "name": "Календарь",
+      "file": "calendar.png",
+      "group": "Декор"
+    },
+    {
+      "id": "door",
+      "name": "Дверь",
+      "file": "door.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "doormat",
+      "name": "Коврик у двери",
+      "file": "doormat.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "record",
+      "name": "Проигрыватель",
+      "file": "record.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "window",
+      "name": "Окно",
+      "file": "window.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "desk",
+      "name": "Стол",
+      "file": "desk.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "bed",
+      "name": "Кровать",
+      "file": "bed.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "fridge",
+      "name": "Холодильник",
+      "file": "fridge.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "counter",
+      "name": "Кухня",
+      "file": "counter.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "rug",
+      "name": "Ковёр",
+      "file": "rug.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "pen",
+      "name": "Загон",
+      "file": "pen.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "treadmill",
+      "name": "Беговая дорожка",
+      "file": "treadmill.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "meat",
+      "name": "Кусочек мяса",
+      "file": "meat.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "protein-bar",
+      "name": "Протеиновый батончик",
+      "file": "protein-bar.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "carrot",
+      "name": "Морковка",
+      "file": "carrot.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "tomato",
+      "name": "Помидор",
+      "file": "tomato.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "milk-slice",
+      "name": "Молочный ломтик",
+      "file": "milk-slice.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "burrow-house",
+      "name": "Домик кабана",
+      "file": "burrow-house.png",
+      "group": "Улица"
+    },
+    {
+      "id": "town-bg",
+      "name": "Фон городка",
+      "file": "town-bg.png",
+      "group": "Улица"
+    },
+    {
+      "id": "tree-tall",
+      "name": "Ёлка высокая",
+      "file": "tree-tall.png",
+      "group": "Улица"
+    },
+    {
+      "id": "tree-fir",
+      "name": "Ёлка",
+      "file": "tree-fir.png",
+      "group": "Улица"
+    },
+    {
+      "id": "tree-bush",
+      "name": "Ёлка-кустик",
+      "file": "tree-bush.png",
+      "group": "Улица"
+    },
+    {
+      "id": "town-fir",
+      "name": "Большая ёлка",
+      "file": "town-fir.png",
+      "group": "Улица"
+    },
+    {
+      "id": "sign",
+      "name": "Табличка",
+      "file": "sign.png",
+      "group": "Улица"
+    },
+    {
+      "id": "snow-note",
+      "name": "Записка на снегу",
+      "file": "snow-note.png",
+      "group": "Улица"
+    },
+    {
+      "id": "doghouse",
+      "name": "Домик пса",
+      "file": "doghouse.png",
+      "group": "Улица"
+    },
+    {
+      "id": "plaza-fir",
+      "name": "Ёлка на площади",
+      "file": "plaza-fir.png",
+      "group": "Улица"
+    },
+    {
+      "id": "fence-h",
+      "name": "Забор (поперёк)",
+      "file": "fence-h.png",
+      "group": "Улица"
+    },
+    {
+      "id": "fence-v",
+      "name": "Забор (вдоль)",
+      "file": "fence-v.png",
+      "group": "Улица"
+    },
+    {
+      "id": "lamp",
+      "name": "Фонарь",
+      "file": "lamp.png",
+      "group": "Улица"
+    },
+    {
+      "id": "bench",
+      "name": "Скамейка",
+      "file": "bench.png",
+      "group": "Улица"
+    },
+    {
+      "id": "stall-red",
+      "name": "Палатка красная",
+      "file": "stall-red.png",
+      "group": "Улица"
+    },
+    {
+      "id": "stall-green",
+      "name": "Палатка зелёная",
+      "file": "stall-green.png",
+      "group": "Улица"
+    },
+    {
+      "id": "slide",
+      "name": "Ледяная горка",
+      "file": "slide.png",
+      "group": "Улица"
+    },
+    {
+      "id": "snowman",
+      "name": "Снеговик",
+      "file": "snowman.png",
+      "group": "Улица"
+    },
+    {
+      "id": "sled",
+      "name": "Санки",
+      "file": "sled.png",
+      "group": "Улица"
+    },
+    {
+      "id": "planter",
+      "name": "Кадка с ягодами",
+      "file": "planter.png",
+      "group": "Улица"
+    },
+    {
+      "id": "fence-bush",
+      "name": "Заборчик с кустиком",
+      "file": "fence-bush.png",
+      "group": "Улица"
+    },
+    {
+      "id": "signpost",
+      "name": "Указатель «Площадь»",
+      "file": "signpost.png",
+      "group": "Улица"
+    },
+    {
+      "id": "maze-bg",
+      "name": "Фон лабиринта",
+      "file": "maze-bg.png",
+      "group": "Улица"
+    },
+    {
+      "id": "chest",
+      "name": "Сундучок",
+      "file": "chest.png",
+      "group": "Улица",
+      "frameWidth": 20,
+      "frameHeight": 18
+    },
+    {
+      "id": "boots",
+      "name": "Розовые носочки",
+      "file": "boots.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "torch",
+      "name": "Факел",
+      "file": "torch.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "torch-held",
+      "name": "Факел в лапе",
+      "file": "torch-held.png",
+      "group": "Эффекты",
+      "frameWidth": 6,
+      "frameHeight": 12
+    },
+    {
+      "id": "star",
+      "name": "Звезда с ёлки",
+      "file": "star.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "trail-forest",
+      "name": "Тропинка из леса (после лабиринта)",
+      "file": "trail-forest.png",
+      "group": "Улица"
+    },
+    {
+      "id": "gnome-grumpy",
+      "name": "Гном Сережкинс",
+      "file": "gnome-grumpy.png",
+      "group": "Персонажи"
+    },
+    {
+      "id": "gnome-bald",
+      "name": "Гном Поз",
+      "file": "gnome-bald.png",
+      "group": "Персонажи"
+    },
+    {
+      "id": "skates",
+      "name": "Коньки",
+      "file": "skates.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "kneepads",
+      "name": "Наколенники",
+      "file": "kneepads.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "ball",
+      "name": "Ёлочные шарики",
+      "file": "ball.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "ball-red",
+      "name": "Шарик на льду (красный)",
+      "file": "ball-red.png",
+      "group": "Эффекты"
+    },
+    {
+      "id": "ball-blue",
+      "name": "Шарик на льду (синий)",
+      "file": "ball-blue.png",
+      "group": "Эффекты"
+    },
+    {
+      "id": "ball-gold",
+      "name": "Шарик на льду (золотой)",
+      "file": "ball-gold.png",
+      "group": "Эффекты"
+    },
+    {
+      "id": "ball-green",
+      "name": "Шарик на льду (зелёный)",
+      "file": "ball-green.png",
+      "group": "Эффекты"
+    },
+    {
+      "id": "ball-purple",
+      "name": "Шарик на льду (фиолетовый)",
+      "file": "ball-purple.png",
+      "group": "Эффекты"
+    },
+    {
+      "id": "rink-bg",
+      "name": "Фон катка",
+      "file": "rink-bg.png",
+      "group": "Улица"
+    },
+    {
+      "id": "floe",
+      "name": "Льдинка",
+      "file": "floe.png",
+      "group": "Улица"
+    },
+    {
+      "id": "bubble-tea",
+      "name": "Бабл-ти",
+      "file": "bubble-tea.png",
+      "group": "Улица",
+      "frameWidth": 12,
+      "frameHeight": 18
+    },
+    {
+      "id": "gift-pile",
+      "name": "Куча подарков",
+      "file": "gift-pile.png",
+      "group": "Улица"
+    },
+    {
+      "id": "gifts",
+      "name": "Подарки",
+      "file": "gifts.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "lake-bg",
+      "name": "Фон озера",
+      "file": "lake-bg.png",
+      "group": "Улица"
+    },
+    {
+      "id": "dog-bg",
+      "name": "Домик пса: стены и пол",
+      "file": "dog-bg.png",
+      "group": "Комната"
+    },
+    {
+      "id": "dog-window",
+      "name": "Окно (домик пса)",
+      "file": "dog-window.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "dog-photo",
+      "name": "Фотка: кабан и пёс",
+      "file": "dog-photo.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "dog-door",
+      "name": "Дверь (домик пса)",
+      "file": "dog-door.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "dog-desk",
+      "name": "Стол с диджейским пультом",
+      "file": "dog-desk.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "dog-stove",
+      "name": "Плита",
+      "file": "dog-stove.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "dog-counter-side",
+      "name": "Столешница с хлебом",
+      "file": "dog-counter-side.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "dog-counter",
+      "name": "Столешница с мойкой",
+      "file": "dog-counter.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "dog-bed",
+      "name": "Большая кровать",
+      "file": "dog-bed.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "sock-dirty-a",
+      "name": "Грязный носок",
+      "file": "sock-dirty-a.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "sock-dirty-b",
+      "name": "Грязный носок 2",
+      "file": "sock-dirty-b.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "dog-counter-corner",
+      "name": "Угловой столик",
+      "file": "dog-counter-corner.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "chest-big",
+      "name": "Сундук Поза",
+      "file": "chest-big.png",
+      "group": "Улица",
+      "frameWidth": 26,
+      "frameHeight": 21
+    },
+    {
+      "id": "steak",
+      "name": "Стейк",
+      "file": "steak.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "chest-key",
+      "name": "Ключ от сундука",
+      "file": "chest-key.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "croissant",
+      "name": "Дубайский круассан",
+      "file": "croissant.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "pryanik",
+      "name": "Пряник",
+      "file": "pryanik.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "bullfinch",
+      "name": "Снегирь",
+      "file": "bullfinch.png",
+      "group": "Улица"
+    },
+    {
+      "id": "sock-dirty",
+      "name": "Грязные носки",
+      "file": "sock-dirty.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "sock-clean",
+      "name": "Чистые носки",
+      "file": "sock-clean.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "sock-clean-a",
+      "name": "Чистый носок",
+      "file": "sock-clean-a.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "sock-clean-b",
+      "name": "Чистый носок 2",
+      "file": "sock-clean-b.png",
+      "group": "Мебель"
+    },
+    {
+      "id": "garland",
+      "name": "Ёлочная гирлянда",
+      "file": "garland.png",
+      "group": "Предметы"
+    },
+    {
+      "id": "warehouse",
+      "name": "Склад",
+      "file": "warehouse.png",
+      "group": "Улица"
+    },
+    {
+      "id": "transformer-house",
+      "name": "Трансформаторная будка",
+      "file": "transformer-house.png",
+      "group": "Улица"
+    },
+    {
+      "id": "transformer-bg",
+      "name": "Трансформаторная: стены и пол",
+      "file": "transformer-bg.png",
+      "group": "Комната"
+    },
+    {
+      "id": "sign-maze",
+      "name": "Указатель «Лабиринт»",
+      "file": "sign-maze.png",
+      "group": "Улица"
+    },
+    {
+      "id": "sign-rink",
+      "name": "Указатель «Каток»",
+      "file": "sign-rink.png",
+      "group": "Улица"
+    },
+    {
+      "id": "sign-lake",
+      "name": "Указатель «Озеро»",
+      "file": "sign-lake.png",
+      "group": "Улица"
+    },
+    {
+      "id": "sign-forest",
+      "name": "Указатель «Щитовая»",
+      "file": "sign-forest.png",
+      "group": "Улица"
+    }
+  ]
+}
