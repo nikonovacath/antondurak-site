@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Антон дурак · 2027</title>
+  <link rel="icon" href="heart.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="feed.css">
+</head>
+<body>
+  <header>
+    <h1>АНТОН ДУРАК</h1>
+    <p>а Арсений козел <img src="heart.svg" alt="♥"></p>
+  </header>
+  <main>
+    <nav>
+      <button id="order" aria-expanded="false" aria-controls="orders"><span>Сначала новые</span><img src="sort.svg" alt=""></button>
+      <div id="orders" hidden><button>Сначала новые</button><button>Сначала старые</button></div>
+      <button class="link" id="add">Добавить запись</button>
+    </nav>
+    <form hidden aria-label="Новая запись">
+      <label id="upload">
+        <input name="photo" type="file" accept="image/*">
+        <span aria-hidden="true" class="picture"></span>Добавить картинку
+      </label>
+      <div id="preview" hidden>
+        <img alt="Картинка для записи">
+        <button type="button" id="removePhoto" aria-label="Удалить картинку"><img src="trash.svg" alt=""></button>
+      </div>
+      <input name="title" placeholder="Заголовок" aria-label="Заголовок" required maxlength="160" pattern=".*\S.*">
+      <textarea name="body" placeholder="Текст" aria-label="Текст" maxlength="4000"></textarea>
+      <p role="alert"></p>
+      <button class="primary">Опубликовать</button>
+    </form>
+    <section id="feed" aria-label="Записи"></section>
+  </main>
+  <footer><a href="/"><img src="back.svg" alt="">вернуться в 2026</a></footer>
+  <script type="module" src="feed.js"></script>
+</body>
+</html>
