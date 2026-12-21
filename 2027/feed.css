@@ -128,3 +128,23 @@ h1 .snowbank { left:0; bottom:0; width:100%; height:calc(100% + 12px) }
   0%,40%,100% { transform:translateY(0) }
   20% { transform:translateY(-6px) }
 }
+
+#delete-post {
+  width:min(440px, 100% - 32px); max-width:none; padding:28px;
+  background:#fdfdfe; color:var(--ink); border:2px solid; border-radius:24px;
+}
+#delete-post::backdrop { background:rgb(23 21 41 / 52%) }
+#delete-post p { margin:14px 0 24px; text-wrap:balance }
+#delete-post div { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+#delete-post button {
+  padding:15px 4px; border:2px solid var(--ink); border-radius:12px;
+}
+#delete-post button:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+#delete-post [data-cancel]:hover { background:#f0f2ff; color:var(--accent) }
+#delete-post [data-delete] { background:#aa2906; color:#fff9ee }
+#delete-post [data-delete]:hover { background:#8d2003 }
+@media(max-width:480px) {
+  #delete-post { padding:20px; border-radius:18px; font-size:11px }
+  #delete-post div { gap:8px }
+}
+#delete-title:focus { outline:none }

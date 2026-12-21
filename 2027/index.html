@@ -7,7 +7,7 @@
   <title>Антон дурак · 2027</title>
   <link rel="icon" href="heart.svg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-  <link rel="stylesheet" href="feed.css?v=loader1">
+  <link rel="stylesheet" href="feed.css?v=dialog1">
 </head>
 <body>
   <header>
@@ -39,7 +39,15 @@
     </section>
   </main>
   <footer><a href="/"><img src="back.svg" alt="">вернуться в 2026</a></footer>
-  <script type="module" src="feed.js?v=loader1"></script>
+  <dialog id="delete-post" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <h2 id="delete-title" tabindex="-1" autofocus>Удалить запись?</h2>
+    <p id="delete-description">Восстановить её не получится.</p>
+    <div>
+      <button data-cancel>Отмена</button>
+      <button data-delete>Удалить</button>
+    </div>
+  </dialog>
+  <script type="module" src="feed.js?v=dialog1"></script>
   <script type="module" src="snow.js?v=snow2"></script>
 </body>
 </html>

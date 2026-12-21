@@ -1,3 +1,4 @@
+import { confirmDelete } from './confirm-delete.js';
 const $ = selector => document.querySelector(selector);
 const feed = $('#feed'), form = $('form');
 const endpoint = 'https://uddowslmpvazrvsfogzq.supabase.co/functions/v1/feed-2027?action=';
@@ -113,7 +114,7 @@ function card(post) {
     const remove = element('button');
     remove.append(element('img','',{src:'trash.svg',alt:''}), 'Удалить');
     remove.onclick = async () => {
-      if (!confirm('Удалить запись?')) return;
+      if (!await confirmDelete(more)) return;
       try { await request('delete',{id:post.id}); posts = posts.filter(p=>p!==post); render(); }
       catch { alert('Не получилось удалить запись.'); }
     };
