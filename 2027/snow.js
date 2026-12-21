@@ -8,24 +8,56 @@ const watch = new IntersectionObserver(entries => {
     else visible.delete(target);
   }
 });
+const title = document.querySelector('h1');
+const baseline = document.createElement('span');
+baseline.style.display = 'inline-block';
+title.append(baseline);
+
+// Sample the rendered font so snow follows the stepped tops of the letters.
+function traceTitle(bank) {
+  const {canvas, heights} = bank;
+  const style = getComputedStyle(title);
+  const mask = document.createElement('canvas');
+  mask.width = title.offsetWidth;
+  mask.height = title.offsetHeight;
+  const ctx = mask.getContext('2d');
+  ctx.font = style.fontSize + ' ' + style.fontFamily;
+  ctx.letterSpacing = style.letterSpacing;
+  ctx.textAlign = 'center';
+  ctx.fillText(title.textContent,mask.width/2,baseline.offsetTop);
+  const pixels = ctx.getImageData(0,0,mask.width,mask.height).data;
+  canvas.height = mask.height + 12;
+  bank.edges = heights.map((_,i)=>{
+    const x = Math.floor((i+.5)*mask.width/heights.length);
+    for(let y=0;y<mask.height*.65;y++){
+      if(pixels[(y*mask.width+x)*4+3]>128) return y+12;
+    }
+    return 0;
+  });
+  paint(bank);
+}
 function paint(bank) {
   const {canvas, heights} = bank;
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.fillStyle = '#fff';
-  heights.forEach((h,i) => ctx.fillRect(i,4-h,1,h));
+  heights.forEach((h,i) => {
+    if(bank.edges) ctx.fillRect(i,bank.edges[i]-h*3,1,h*3);
+    else ctx.fillRect(i,4-h,1,h);
+  });
 }
 const resize = new ResizeObserver(entries => {
   for (const {target} of entries) {
     const bank = banks.get(target);
     if (!bank || !target.offsetWidth) continue;
-    const size = Math.max(1,Math.floor((target.offsetWidth-48)/3));
+    const size = Math.max(1,Math.floor((target.offsetWidth-(target===title ? 0 : 48))/3));
     if (size === bank.heights.length) continue;
     const old = bank.heights;
     bank.heights = Array.from({length:size}, (_,i) =>
       old[Math.floor(i*old.length/size)] ?? (Math.random()<.35 ? 1 : 0));
     bank.canvas.width = size;
-    paint(bank);
+    if(target===title) traceTitle(bank);
+    else paint(bank);
   }
 });
 function syncCards() {
@@ -36,7 +68,7 @@ function syncCards() {
     visible.delete(card);
     banks.delete(card);
   }
-  for (const card of document.querySelectorAll('article, form')) {
+  for (const card of document.querySelectorAll('h1, article, form')) {
     if (banks.has(card)) continue;
     const canvas = document.createElement('canvas');
     canvas.height = 4;
@@ -50,6 +82,10 @@ function syncCards() {
 }
 new MutationObserver(syncCards).observe(document.querySelector('#feed'),{childList:true});
 syncCards();
+document.fonts.ready.then(()=>{
+  const bank=banks.get(title);
+  if(bank?.heights.length) traceTitle(bank);
+});
 
 setInterval(()=>{
   if (document.hidden || quiet.matches) return;
@@ -59,6 +95,7 @@ setInterval(()=>{
     let changed = false;
     for (let k=0;k<h.length/24;k++) {
       const i = Math.floor(Math.random()*h.length);
+      if(bank.edges && !bank.edges[i]) continue;
       const cap = 2 + Math.round(1 + Math.sin(i*.19)*.65 + Math.sin(i*.073)*.35);
       if (h[i]>=cap || h[i]>Math.min(h[i-1]??0,h[i+1]??0)) continue;
       h[i]++;
@@ -78,7 +115,7 @@ function brush(card,from,to,radius,speed) {
   const right = Math.min(h.length,Math.ceil((Math.max(from,to)+radius-rect.left)*scale));
   let changed = false;
   for(let i=left;i<right;i++){
-    if (!h[i]) continue;
+    if (!h[i] || (bank.edges && !bank.edges[i])) continue;
     const height=h[i];
     h[i]=0;
     changed=true;
@@ -89,7 +126,7 @@ function brush(card,from,to,radius,speed) {
     flake.style.width=size+'px';
     flake.style.height=Math.min(height*3,size)+'px';
     flake.style.left=(rect.left+i/scale)+'px';
-    flake.style.top=(rect.bottom-height*3)+'px';
+    flake.style.top=(rect.top+(bank.edges?.[i] ?? rect.height)-height*3)+'px';
     document.body.append(flake);
     // Initial momentum follows the brush, then gravity takes over.
     const impulse=Math.min(1,speed/1.2);
@@ -108,6 +145,7 @@ function brush(card,from,to,radius,speed) {
 function near(x,y,margin){
   for(const card of visible){
     const r=card.getBoundingClientRect();
+    if(card===title && x>=r.left && x<=r.right && y>=r.top-margin && y<=r.bottom) return card;
     if (Math.abs(y-r.top)<margin && x>=r.left && x<=r.right) return card;
   }
 }
