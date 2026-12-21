@@ -81,3 +81,33 @@ form :is(input,textarea):focus,#upload:focus-within { outline:none; border-color
   #removePhoto { padding:11px }
   .actions { right:-8px }
 }
+
+body::before, body::after {
+  content:""; position:fixed; inset:-224px -10px 0; z-index:-1;
+  pointer-events:none; background:url('./snow.svg') repeat;
+  animation:snowfall 6s linear infinite;
+}
+body::after {
+  opacity:.8; background-size:157px 157px; background-position:65px 0;
+  animation:distant-snow 8s linear infinite;
+}
+@keyframes snowfall {
+  50% { transform:translate(9px,112px) }
+  to { transform:translateY(224px) }
+}
+@keyframes distant-snow {
+  50% { transform:translate(-9px,78.5px) }
+  to { transform:translateY(157px) }
+}
+@media (prefers-reduced-motion:reduce) {
+  body::before, body::after { animation:none }
+}
+article,form { position:relative; touch-action:pan-y pinch-zoom }
+.snowbank {
+  position:absolute; bottom:calc(100% + 2px); left:22px; width:calc(100% - 44px);
+  height:12px; pointer-events:none; image-rendering:pixelated;
+}
+.snow-puff {
+  position:fixed; z-index:4; width:4px; height:4px; pointer-events:none;
+  background:white;
+}
