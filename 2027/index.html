@@ -7,7 +7,7 @@
   <title>Антон дурак · 2027</title>
   <link rel="icon" href="heart.svg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-  <link rel="stylesheet" href="feed.css?v=snow2">
+  <link rel="stylesheet" href="feed.css?v=loader1">
 </head>
 <body>
   <header>
@@ -34,10 +34,12 @@
       <p role="alert"></p>
       <button class="primary">Опубликовать</button>
     </form>
-    <section id="feed" aria-label="Записи"></section>
+    <section id="feed" aria-label="Записи">
+      <div class="feed-loader" role="status">Загружаю записи<span aria-hidden="true"><i></i><i></i><i></i></span></div>
+    </section>
   </main>
   <footer><a href="/"><img src="back.svg" alt="">вернуться в 2026</a></footer>
-  <script type="module" src="feed.js"></script>
+  <script type="module" src="feed.js?v=loader1"></script>
   <script type="module" src="snow.js?v=snow2"></script>
 </body>
 </html>

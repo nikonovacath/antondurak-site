@@ -113,3 +113,18 @@ article,form { position:relative; touch-action:pan-y pinch-zoom }
 }
 h1 { position:relative; touch-action:pan-y pinch-zoom }
 h1 .snowbank { left:0; bottom:0; width:100%; height:calc(100% + 12px) }
+.feed-loader {
+  display:flex; justify-content:center; align-items:baseline;
+  padding:48px 0; color:var(--accent); font-size:clamp(10px, 3vw, 12px);
+}
+.feed-loader span { display:flex; gap:4px; margin-left:6px }
+.feed-loader i { width:5px; height:5px; background:currentColor }
+@media (prefers-reduced-motion:no-preference) {
+  .feed-loader i { animation:feed-hop 1.05s steps(4) infinite }
+  .feed-loader i:nth-child(2) { animation-delay:.12s }
+  .feed-loader i:nth-child(3) { animation-delay:.24s }
+}
+@keyframes feed-hop {
+  0%,40%,100% { transform:translateY(0) }
+  20% { transform:translateY(-6px) }
+}

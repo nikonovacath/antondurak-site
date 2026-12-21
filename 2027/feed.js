@@ -27,11 +27,13 @@ async function request(action, data) {
 let posts = [], generation = 0, busy = false;
 const morePosts = element('button','Показать ещё',{className:'link',hidden:true});
 feed.after(morePosts);
+const loader = feed.querySelector(".feed-loader");
 async function load(reset = true) {
   if (!reset && busy) return;
   const current = ++generation;
   busy = true;
   morePosts.hidden = true;
+  if (reset && !posts.length && loader && !loader.isConnected) feed.append(loader);
   try {
     const page = await request('list',{offset:reset ? 0 : posts.length,oldest});
     if (generation !== current) return;
@@ -44,6 +46,7 @@ async function load(reset = true) {
     morePosts.hidden = page.length < 20;
   } catch {
     if (generation !== current) return;
+    loader?.remove();
     morePosts.textContent = 'Не удалось загрузить записи. Повторить';
     morePosts.onclick = () => load(reset);
     morePosts.hidden = false;
