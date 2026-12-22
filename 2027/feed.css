@@ -148,3 +148,19 @@ h1 .snowbank { left:0; bottom:0; width:100%; height:calc(100% + 12px) }
   #delete-post div { gap:8px }
 }
 #delete-title:focus { outline:none }
+
+/* The SVG includes the glow above and below the wire. */
+header { padding-top:32px }
+.garland {
+  position:absolute; inset:0 0 auto; z-index:5; pointer-events:none;
+  display:flex; justify-content:center; overflow:hidden;
+  background:url(garland.svg?v=2) center -14.76px / var(--strand) auto repeat-x;
+  height:58px; --strand:1289.53px;
+}
+.garland svg { flex:none; width:var(--strand); height:71.56px; margin-top:-14.76px }
+@media (max-width:600px) {
+  .garland { background-position:center -11px; --strand:967px; height:44px }
+  .garland svg { height:53.66px; margin-top:-11px }
+}
+
+.garland.animated { background-image:none }

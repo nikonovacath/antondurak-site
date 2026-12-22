@@ -173,3 +173,74 @@ document.addEventListener('pointermove', e=>{
   }
 },{passive:true});
 for(const event of ['pointerup','pointercancel']) document.addEventListener(event,()=>{swipe=null});
+
+// Keep the CSS strand visible until the interactive SVG is ready.
+const garland = document.querySelector('.garland');
+const bulbs = new WeakMap();
+async function animateGarland() {
+  const response = await fetch('./garland.svg?v=2');
+  if (!response.ok) return;
+  const source = await response.text();
+  let serial = 0;
+  function addStrand() {
+    // Scope paint and filter references to this copy.
+    const prefix = 'strand' + serial++ + '-';
+    const markup = source.replace(/(id="|href="#|url\(#)/g, '$1' + prefix);
+    const svg = new DOMParser().parseFromString(markup,'image/svg+xml').documentElement;
+    if (svg.localName !== 'svg') throw new Error('Invalid garland');
+    const tile = document.importNode(svg, true);
+    // The static tile has two half bulbs. Use one whole bulb at each join for hover.
+    tile.querySelectorAll(':scope > use').forEach(use => use.remove());
+    if (garland.childElementCount) {
+      const join = document.createElementNS(svg.namespaceURI, 'g');
+      const copy = document.createElementNS(svg.namespaceURI, 'use');
+      copy.setAttribute('href', '#' + prefix + 'blue-bulb');
+      copy.setAttribute('x', '-401.34');
+      join.append(copy);
+      tile.append(join);
+    }
+    garland.append(tile);
+    bulbs.set(tile, Array.from(tile.querySelectorAll('g[filter], :scope > g:last-child'), bulb => {
+      const box = bulb.getBBox();
+      bulb.style.transformOrigin = (box.x + box.width/2)+'px '+box.y+'px';
+      return {bulb, box};
+    }));
+  }
+  function fit() {
+    const width = parseFloat(getComputedStyle(garland).getPropertyValue('--strand'));
+    const count = 1 + 2*Math.max(0, Math.ceil((garland.clientWidth-width)/(2*width)));
+    while (garland.childElementCount < count) addStrand();
+    while (garland.childElementCount > count) garland.lastElementChild.remove();
+  }
+  fit();
+  garland.classList.add('animated');
+  new ResizeObserver(fit).observe(garland);
+}
+if (!quiet.matches) {
+  animateGarland().catch(() => garland.replaceChildren());
+}
+
+let hoveredBulb;
+document.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || quiet.matches) return;
+  let hit;
+  if (event.pageY < garland.offsetHeight) {
+    for (const tile of garland.children) {
+      const rect = tile.getBoundingClientRect();
+      if (event.clientX < rect.left-10 || event.clientX > rect.right) continue;
+      const x = (event.clientX - rect.left)*1289.53/rect.width;
+      const y = (event.clientY - rect.top)*71.56/rect.height;
+      hit = bulbs.get(tile)?.find(({box:b}) =>
+        x >= b.x-3 && x <= b.x+b.width+3 && y >= b.y-2 && y <= b.y+b.height+2
+      )?.bulb;
+      if (hit) break;
+    }
+  }
+  if (hit && hit !== hoveredBulb && !hit.getAnimations().some(a => a.id === 'swing')) {
+    const direction = event.movementX < 0 ? 1 : -1;
+    hit.animate([0,14,-10,6,-3,0].map(angle => ({
+      transform:'rotate('+angle*direction+'deg)', easing:'ease-in-out'
+    })),{id:'swing',duration:780});
+  }
+  hoveredBulb = hit;
+},{passive:true});
