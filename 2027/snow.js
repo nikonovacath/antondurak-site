@@ -36,11 +36,18 @@ function traceTitle(bank) {
   });
   paint(bank);
 }
+const snowColor = () => getComputedStyle(document.body).getPropertyValue('--snow').trim() || '#fff';
+let snow = snowColor();
+new MutationObserver(() => {
+  snow = snowColor();
+  banks.forEach(paint);
+}).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
 function paint(bank) {
   const {canvas, heights} = bank;
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = snow;
   heights.forEach((h,i) => {
     if(bank.edges) ctx.fillRect(i,bank.edges[i]-h*3,1,h*3);
     else ctx.fillRect(i,4-h,1,h);

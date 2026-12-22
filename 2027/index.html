@@ -4,10 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <script>
+    try {
+      if (localStorage.getItem('feed-2027-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
   <title>Антон дурак · 2027</title>
   <link rel="icon" href="heart.svg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-  <link rel="stylesheet" href="feed.css?v=lights6">
+  <link rel="stylesheet" href="feed.css?v=theme4">
 </head>
 <body>
   <header>
@@ -17,7 +22,7 @@
   </header>
   <main>
     <nav>
-      <button id="order" aria-expanded="false" aria-controls="orders"><span>Сначала новые</span><img src="sort.svg" alt=""></button>
+      <button id="order" aria-expanded="false" aria-controls="orders"><span>Сначала новые</span></button>
       <div id="orders" hidden><button>Сначала новые</button><button>Сначала старые</button></div>
       <button class="link" id="add">Добавить запись</button>
     </nav>
@@ -39,7 +44,22 @@
       <div class="feed-loader" role="status">Загружаю записи<span aria-hidden="true"><i></i><i></i><i></i></span></div>
     </section>
   </main>
-  <footer><a href="/"><img src="back.svg" alt="">вернуться в 2026</a></footer>
+  <footer><a href="/">вернуться в 2026</a>
+    <button id="theme" type="button">выключить свет</button>
+  </footer>
+  <script>
+    const themeButton = document.getElementById('theme');
+    const page = document.documentElement;
+    function updateThemeLabel() {
+      themeButton.textContent = page.dataset.theme === 'dark' ? 'включить свет' : 'выключить свет';
+    }
+    updateThemeLabel();
+    themeButton.onclick = () => {
+      page.dataset.theme = page.dataset.theme === 'dark' ? 'light' : 'dark';
+      updateThemeLabel();
+      try { localStorage.setItem('feed-2027-theme', page.dataset.theme); } catch {}
+    };
+  </script>
   <dialog id="delete-post" aria-labelledby="delete-title" aria-describedby="delete-description">
     <h2 id="delete-title" tabindex="-1" autofocus>Удалить запись?</h2>
     <p id="delete-description">Восстановить её не получится.</p>
@@ -49,6 +69,6 @@
     </div>
   </dialog>
   <script type="module" src="feed.js?v=dialog1"></script>
-  <script type="module" src="snow.js?v=lights6"></script>
+  <script type="module" src="snow.js?v=theme2"></script>
 </body>
 </html>
