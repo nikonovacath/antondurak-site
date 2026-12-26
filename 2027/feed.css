@@ -1,7 +1,7 @@
 * { box-sizing: border-box }
 body {
   --ink:#171529; --accent:#564da8; --muted:#8a8993;
-  color:var(--ink); background:#f0f2ff; margin:0 auto;
+  color:var(--ink); background:#E5ECFF; margin:0 auto;
   width:min(614px, 100% - 32px); font:12px/20px "Press Start 2P",monospace;
 }
 h1,h2,p { margin:0; font-weight:400 }
