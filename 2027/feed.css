@@ -213,3 +213,27 @@ body>footer :is(a,#theme):is(:hover,:focus-visible) { opacity:1; color:var(--acc
 [data-theme="dark"] body { --snow:#d4d9ff }
 [data-theme="dark"] body::before { opacity:.75 }
 [data-theme="dark"] body::after { opacity:.55 }
+
+.post-field { display:contents }
+@media (max-width:600px), (any-pointer:coarse) {
+  /* Keep the native font at 16px for iOS. The wrapper owns the unscaled border. */
+  .post-field {
+    --scale:.875;
+    --inset:24px;
+    display:block; height:56px; overflow:clip;
+    border:2px solid var(--edge,#cacaca); border-radius:12px;
+  }
+  .post-field:has(textarea) { height:164px }
+  .post-field:focus-within { border-color:var(--ink) }
+  [data-theme="dark"] .post-field:focus-within { border-color:var(--accent) }
+  .post-field :is(input,textarea) {
+    display:block; width:calc(100% / var(--scale)); height:calc(100% / var(--scale));
+    transform:scale(var(--scale)); transform-origin:top left;
+    font-size:16px; line-height:calc(18px / var(--scale));
+    padding:calc(17px / var(--scale)) calc(var(--inset) / var(--scale));
+    border:0; border-radius:0; min-height:0; resize:none;
+  }
+}
+@media (max-width:600px) {
+  .post-field { --scale:.75; --inset:12px }
+}

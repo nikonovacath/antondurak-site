@@ -12,7 +12,7 @@
   <title>Антон дурак · 2027</title>
   <link rel="icon" href="heart.svg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-  <link rel="stylesheet" href="feed.css?v=theme5">
+  <link rel="stylesheet" href="feed.css?v=theme6">
 </head>
 <body>
   <header>
@@ -35,8 +35,8 @@
         <img alt="Картинка для записи">
         <button type="button" id="removePhoto" aria-label="Удалить картинку"><img src="trash.svg" alt=""></button>
       </div>
-      <input name="title" placeholder="Заголовок" aria-label="Заголовок" required maxlength="160" pattern=".*\S.*">
-      <textarea name="body" placeholder="Текст" aria-label="Текст" maxlength="4000"></textarea>
+      <div class="post-field"><input name="title" placeholder="Заголовок" aria-label="Заголовок" required maxlength="160" pattern=".*\S.*"></div>
+      <div class="post-field"><textarea name="body" placeholder="Текст" aria-label="Текст" maxlength="4000"></textarea></div>
       <p role="alert"></p>
       <button class="primary">Опубликовать</button>
     </form>
