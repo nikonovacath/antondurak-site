@@ -25,6 +25,8 @@ async function request(action, data) {
   if (!response.ok) throw new Error(String(response.status));
   return response.json();
 }
+const gamePublished = Date.parse('2026-12-31T12:57:02Z');
+let hasMore = false;
 let posts = [], generation = 0, busy = false;
 const morePosts = element('button','Показать ещё',{className:'link',hidden:true});
 feed.after(morePosts);
@@ -41,12 +43,14 @@ async function load(reset = true) {
     if (reset) posts = [];
     const ids = new Set(posts.map(p=>p.id));
     posts.push(...page.filter(p=>!ids.has(p.id)));
+    hasMore = page.length >= 20;
     render();
     morePosts.textContent = 'Показать ещё';
     morePosts.onclick = () => load(false);
-    morePosts.hidden = page.length < 20;
+    morePosts.hidden = !hasMore;
   } catch {
     if (generation !== current) return;
+    if (!posts.length) render();
     loader?.remove();
     morePosts.textContent = 'Не удалось загрузить записи. Повторить';
     morePosts.onclick = () => load(reset);
@@ -125,7 +129,22 @@ function card(post) {
   return item;
 }
 function render() {
-  feed.replaceChildren(...posts.map(card));
+  // Карточка не входит в пагинацию серверных записей.
+  const cards = posts.map(card);
+  const index = posts.findIndex(post => oldest
+    ? Date.parse(post.date) > gamePublished
+    : Date.parse(post.date) < gamePublished);
+  if (index >= 0 || !hasMore || !posts.length) {
+    const game = element('article');
+    game.append(
+      element('img', '', {src:'./boar.png', className:'boar', alt:'Кабанчик'}),
+      element('h2', 'Привет! Это самое...'),
+      element('p', 'Короче. Новый год — новый дебильный прикол.\nС наступающим, короче. Это тебе...'),
+      element('a', 'Перейти в игру', {href:'/2027/game/', className:'primary'})
+    );
+    cards.splice(index < 0 ? cards.length : index, 0, game);
+  }
+  feed.replaceChildren(...cards);
 }
 const preview = $('#preview'), upload = $('#upload'), add = $('#add');
 fitPhoto($('#preview>img'), preview);
